@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentConnect - Find Your Perfect Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .properties {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .property-image {
+            height: 250px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .property-price {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #28a745;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .property-details {
+            padding: 1.5rem;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .property-location {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-features {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .property-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .contact-btn {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #5a67d8;
+        }
+
+        .add-property {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .add-property:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.6);
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏠 RentConnect</div>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-outline" onclick="showModal('loginModal')">Login</a>
+                <a href="#" class="btn btn-outline" onclick="showModal('signupModal')">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Find Your Perfect Home</h1>
+        <p>Connecting tenants, landlords, and agents across the globe</p>
+        
+        <div class="search-container">
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="City, Area, or Address">
+                </div>
+                <div class="form-group">
+                    <label for="price">Max Price</label>
+                    <select id="price">
+                        <option>Any Price</option>
+                        <option>Under ₦50,000</option>
+                        <option>₦50,000 - ₦100,000</option>
+                        <option>₦100,000 - ₦200,000</option>
+                        <option>Above ₦200,000</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <select id="bedrooms">
+                        <option>Any</option>
+                        <option>1 Bed</option>
+                        <option>2 Beds</option>
+                        <option>3 Beds</option>
+                        <option>4+ Beds</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="searchProperties()">
+                    Search
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="properties">
+        <h2 class="section-title">Featured Properties</h2>
+        <div class="property-grid" id="propertyGrid">
+            <!-- Properties will be loaded here -->
+        </div>
+    </section>
+
+    <button class="add-property" onclick="showModal('addPropertyModal')" title="Add Property">+</button>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password">
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Sign Up</h2>
+            <form>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>I am a</label>
+                    <select>
+                        <option>Tenant (Looking for property)</option>
+                        <option>Landlord (Have property to rent)</option>
+                        <option>Agent (Real estate professional)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="Enter your phone number">
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Property Modal -->
+    <div id="addPropertyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addPropertyModal')">&times;</span>
+            <h2>Add New Property</h2>
+            <form>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Property Title</label>
+                    <input type="text" placeholder="Beautiful 3-bedroom apartment">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Location</label>
+                    <input type="text" placeholder="Area, City, State">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Monthly Rent (₦)</label>
+                    <input type="number" placeholder="150000">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Bedrooms</label>
+                    <select>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5+</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>Description</label>
+                    <textarea style="width: 100%; padding: 0.8rem; border: 2px solid #e9ecef; border-radius: 8px;" rows="4" placeholder="Describe your property..."></textarea>
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;" onclick="addProperty()">List Property</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 RentConnect. Built with ❤️ to solve housing challenges globally.</p>
+        <p>Start your real estate journey today!</p>
+    </footer>
+
+    <script>
+        // Sample property data
+        const sampleProperties = [
+            {
+                id: 1,
+                title: "Modern 3-Bedroom Apartment",
+                location: "Victoria Island, Lagos",
+                price: "₦180,000",
+                bedrooms: 3,
+                bathrooms: 2,
+                area: "120 sqm",
+                description: "Beautiful modern apartment with city views",
+                contact: "+234 803 123 4567"
+            },
+            {
+                id: 2,
+                title: "Cozy 2-Bedroom House",
+                location: "Ikeja, Lagos",
+                price: "₦120,000",
+                bedrooms: 2,
+                bathrooms: 2,
+                area: "90 sqm",
+                description: "Perfect for small families, quiet neighborhood",
+                contact: "+234 805 987 6543"
+            },
+            {
+                id: 3,
+                title: "Luxury 4-Bedroom Duplex",
+                location: "Lekki, Lagos",
+                price: "₦350,000",
+                bedrooms: 4,
+                bathrooms: 3,
+                area: "200 sqm",
+                description: "Executive home with modern amenities",
+                contact: "+234 807 456 7890"
+            },
+            {
+                id: 4,
+                title: "Student Studio Apartment",
+                location: "Yaba, Lagos",
+                price: "₦65,000",
+                bedrooms: 1,
+                bathrooms: 1,
+                area: "35 sqm",
+                description: "Perfect for students, near universities",
+                contact: "+234 809 234 5678"
+            },
+            {
+                id: 5,
+                title: "Family Home with Garden",
+                location: "Surulere, Lagos",
+                price: "₦200,000",
+                bedrooms: 3,
+                bathrooms: 2,
+                area: "150 sqm",
+                description: "Spacious home with beautiful garden space",
+                contact: "+234 804 345 6789"
+            },
+            {
+                id: 6,
+                title: "New 1-Bedroom Flat",
+                location: "Ajah, Lagos",
+                price: "₦85,000",
+                bedrooms: 1,
+                bathrooms: 1,
+                area: "50 sqm",
+                description: "Brand new apartment in developing area",
+                contact: "+234 802 678 9012"
+            }
+        ];
+
+        // Load properties on page load
+        function loadProperties() {
+            const grid = document.getElementById('propertyGrid');
+            grid.innerHTML = '';
+
+            sampleProperties.forEach(property => {
+                const propertyCard = `
+                    <div class="property-card" onclick="contactLandlord('${property.contact}', '${property.title}')">
+                        <div class="property-image">
+                            <div class="property-price">${property.price}/month</div>
+                            📸 Photo will be here
+                        </div>
+                        <div class="property-details">
+                            <h3 class="property-title">${property.title}</h3>
+                            <div class="property-location">📍 ${property.location}</div>
+                            <div class="property-features">
+                                <div class="property-feature">🛏️ ${property.bedrooms} beds</div>
+                                <div class="property-feature">🚿 ${property.bathrooms} baths</div>
+                                <div class="property-feature">📐 ${property.area}</div>
+                            </div>
+                            <button class="contact-btn">Contact Landlord</button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += propertyCard;
+            });
+        }
+
+        // Search functionality
+        function searchProperties() {
+            const location = document.getElementById('location').value.toLowerCase();
+            const price = document.getElementById('price').value;
+            const bedrooms = document.getElementById('bedrooms').value;
+
+            let filteredProperties = sampleProperties;
+
+            // Filter by location
+            if (location) {
+                filteredProperties = filteredProperties.filter(property => 
+                    property.location.toLowerCase().includes(location)
+                );
+            }
+
+            // Filter by bedrooms
+            if (bedrooms !== 'Any') {
+                const bedroomNum = parseInt(bedrooms);
+                filteredProperties = filteredProperties.filter(property => 
+                    property.bedrooms === bedroomNum
+                );
+            }
+
+            // Display filtered results
+            const grid = document.getElementById('propertyGrid');
+            grid.innerHTML = '';
+
+            if (filteredProperties.length === 0) {
+                grid.innerHTML = '<div style="text-align: center; grid-column: 1/-1; padding: 2rem; color: #666;">No properties found matching your criteria. Try adjusting your filters.</div>';
+                return;
+            }
+
+            filteredProperties.forEach(property => {
+                const propertyCard = `
+                    <div class="property-card" onclick="contactLandlord('${property.contact}', '${property.title}')">
+                        <div class="property-image">
+                            <div class="property-price">${property.price}/month</div>
+                            📸 Photo will be here
+                        </div>
+                        <div class="property-details">
+                            <h3 class="property-title">${property.title}</h3>
+                            <div class="property-location">📍 ${property.location}</div>
+                            <div class="property-features">
+                                <div class="property-feature">🛏️ ${property.bedrooms} beds</div>
+                                <div class="property-feature">🚿 ${property.bathrooms} baths</div>
+                                <div class="property-feature">📐 ${property.area}</div>
+                            </div>
+                            <button class="contact-btn">Contact Landlord</button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += propertyCard;
+            });
+        }
+
+        // Contact landlord
+        function contactLandlord(phone, propertyTitle) {
+            const message = `Hi! I'm interested in your property: ${propertyTitle}. Can we discuss?`;
+            const whatsappUrl = `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Add property function
+        function addProperty() {
+            alert('🎉 Great! Your property has been submitted for review. We\'ll contact you soon to verify and list it!');
+            closeModal('addPropertyModal');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Load properties when page loads
+        window.onload = function() {
+            loadProperties();
+        }
+    </script>
+</body>
+</html>
